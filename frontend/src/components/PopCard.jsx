@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import noteContext from "../context/NotesContexts/notesContext.js";
+import MarkdownRenderer from "./MarkdownRenderer.jsx";
 
 const PopCard = () => {
   const { selectedNote, setSelectedNote } = useContext(noteContext);
@@ -103,8 +104,8 @@ const PopCard = () => {
 
             {/* Blog Content body */}
             {selectedNote.discription ? (
-              <div className="text-slate-700 dark:text-slate-200 leading-relaxed text-base whitespace-pre-wrap break-words border-t border-slate-100 dark:border-slate-800 pt-4">
-                {selectedNote.discription}
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+                <MarkdownRenderer content={selectedNote.discription} />
               </div>
             ) : (
               <div className="text-slate-400 italic text-sm pt-2">

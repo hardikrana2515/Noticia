@@ -2,6 +2,7 @@ import React, { useContext, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import noteContext from "../context/NotesContexts/notesContext";
 import Alertmessage from "../components/Alertmessage";
+import RichTextEditor from "../components/RichTextEditor";
 
 const CreateNote = () => {
   const navigate = useNavigate();
@@ -202,14 +203,13 @@ const CreateNote = () => {
           <label htmlFor="discription" className="block text-blue-950 dark:text-slate-200 font-semibold mb-2 text-sm">
             Content / Caption {hasImage ? <span className="text-slate-400 dark:text-slate-500 font-normal text-xs">(Optional for photo blog)</span> : <span className="text-red-500">*</span>}
           </label>
-          <textarea
+          <RichTextEditor
             id="discription"
             value={note.discription}
-            rows="5"
-            className="w-full px-4 py-2.5 border border-blue-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50/40 dark:bg-slate-800 dark:text-white text-sm resize-y"
-            placeholder="Write your article, share insights, or add a photo caption..."
+            rows={8}
+            placeholder="Write your article, use headings (H1-H6), bold, italic, strikethrough, lists..."
             onChange={onchange}
-          ></textarea>
+          />
         </div>
 
         {/* Tag */}

@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import noteContext from "../context/NotesContexts/notesContext.js";
+import RichTextEditor from "./RichTextEditor.jsx";
 
 const EditNotes = () => {
   const { selectedNote, setSelectedNote, editNotes } = useContext(noteContext);
@@ -197,13 +198,13 @@ const EditNotes = () => {
             >
               Description / Caption
             </label>
-            <textarea
-              value={editNote.discription}
-              onChange={handleChange}
+            <RichTextEditor
               id="discription"
-              rows="5"
-              className="w-full px-4 py-2.5 border border-blue-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50/50 dark:bg-slate-800 dark:text-white resize-y"
-            ></textarea>
+              value={editNote.discription}
+              rows={7}
+              placeholder="Write your article, use headings (H1-H6), bold, italic, strikethrough, lists..."
+              onChange={handleChange}
+            />
           </div>
 
           <div>

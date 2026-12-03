@@ -5,6 +5,7 @@ import userContext from "../context/UserContext/userContext.js";
 import Loader from "./Loader.jsx";
 import PopCard from "./PopCard.jsx";
 import EditNotes from "./EditNotes.jsx";
+import { stripMarkdown } from "./MarkdownRenderer.jsx";
 
 const Notes = () => {
   const {
@@ -430,7 +431,7 @@ const Notes = () => {
                       {/* Short Content Excerpt */}
                       {note.discription && (
                         <p className="text-slate-600 dark:text-slate-300 text-sm line-clamp-3 mb-4 leading-relaxed whitespace-pre-wrap break-words">
-                          {note.discription}
+                          {stripMarkdown(note.discription)}
                         </p>
                       )}
                     </div>
